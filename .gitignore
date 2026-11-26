@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 *.pyc
 generador/LEEME.md
+LEEME_PARTE1B.md

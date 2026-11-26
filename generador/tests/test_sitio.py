@@ -292,3 +292,38 @@ def test_no_borra_carpetas_peligrosas(tmp_path):
         with pytest.raises(ValueError):
             sitio.escribir({"index.html": "x"}, peligrosa, raiz)
     assert (raiz / "CSS" / "index.css").exists()
+
+
+# ================================================================== seguimiento de visitas (opcional)
+ETIQUETA = '<script defer src="https://cms.onrender.com/t.js" data-site="segope.vercel.app"></script>'
+
+
+def con_seguimiento(contenido, url):
+    resultado, _ = sitio.renderizar(contenido, sitio.Ajustes(sitio_url="https://segope.vercel.app", anio=2026, seguimiento_url=url), PLANTILLAS)
+    return resultado
+
+
+def test_sin_direccion_de_seguimiento_ninguna_pagina_cuenta_visitas(paginas):
+    for ruta, html in paginas.items():
+        assert "/t.js" not in html and "data-site" not in html, ruta
+
+
+def test_con_seguimiento_cada_pagina_lleva_la_linea_una_sola_vez_y_dentro_del_head(contenido):
+    for ruta, html in con_seguimiento(contenido, "https://cms.onrender.com/").items():       # la barra final se ignora
+        assert html.count(ETIQUETA) == 1, ruta
+        assert html.index(ETIQUETA) < html.index("</head>"), ruta
+
+
+def test_el_seguimiento_no_cambia_nada_mas_que_esa_linea(contenido, paginas):
+    for ruta, html in con_seguimiento(contenido, "https://cms.onrender.com").items():
+        assert html.replace(f"  {ETIQUETA}\n", "") == paginas[ruta], ruta
+
+
+def test_el_dominio_del_sitio_sale_de_su_direccion_publica():
+    assert sitio.Ajustes(sitio_url="https://segope.vercel.app/").dominio == "segope.vercel.app"
+    assert sitio.Ajustes(sitio_url="http://localhost:5500").dominio == "localhost"
+
+
+def test_la_direccion_de_seguimiento_se_escapa_en_el_html(contenido):
+    for ruta, html in con_seguimiento(contenido, 'https://x.com/"><script>alert(1)</script>').items():
+        assert "<script>alert(1)" not in html, ruta

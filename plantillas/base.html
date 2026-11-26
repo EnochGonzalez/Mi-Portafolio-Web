@@ -25,6 +25,9 @@
 
   <link rel="stylesheet" href="{{ prefijo }}CSS/{{ css }}">
   {% block cabecera %}{% endblock %}
+  {% if ajustes.seguimiento_url %}
+  <script defer src="{{ ajustes.seguimiento_url }}/t.js" data-site="{{ ajustes.dominio }}"></script>
+  {% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>

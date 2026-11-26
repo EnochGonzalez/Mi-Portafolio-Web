@@ -118,3 +118,44 @@ def test_una_copia_previa_dañada_no_impide_generar(blog, contenido):
     (blog / "datos").mkdir()
     (blog / "datos" / "contenido.json").write_text("{esto no es json", encoding="utf-8")
     assert correr(blog, "--api", "http://api.prueba", cliente=cliente_falso(contenido)) == 0
+
+
+# ================================================================== seguimiento de visitas (opcional)
+PAGINAS = ("index.html", "about.html", "proyectos/lawpocket.html", "proyectos/math-english-quest.html", "proyectos/series-de-taylor.html")
+ETIQUETA = '<script defer src="https://cms.onrender.com/t.js" data-site="segope.vercel.app"></script>'
+
+
+@pytest.fixture()
+def blog_con_copia(blog, contenido):
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    return blog
+
+
+def test_sin_la_opcion_el_blog_no_cuenta_visitas(blog_con_copia):
+    assert correr(blog_con_copia) == 0
+    assert all("/t.js" not in (blog_con_copia / pagina).read_text(encoding="utf-8") for pagina in PAGINAS)
+
+
+def test_con_la_opcion_cada_pagina_carga_el_script(blog_con_copia, capsys):
+    assert correr(blog_con_copia, "--seguimiento", "https://cms.onrender.com/") == 0
+    for pagina in PAGINAS:
+        assert ETIQUETA in (blog_con_copia / pagina).read_text(encoding="utf-8"), pagina
+    assert "Seguimiento de visitas: activado" in capsys.readouterr().out
+
+
+def test_el_seguimiento_tambien_se_activa_con_la_variable_de_entorno(blog_con_copia, monkeypatch):
+    monkeypatch.setenv("CMS_SEGUIMIENTO_URL", "https://cms.onrender.com")
+    assert correr(blog_con_copia) == 0
+    assert ETIQUETA in (blog_con_copia / "index.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("valor", ["cms.onrender.com", "ftp://cms.com", "https://cms.com/api", "https://cms.com?x=1", "https://"])
+def test_una_direccion_de_seguimiento_invalida_se_rechaza_sin_generar_nada(blog_con_copia, capsys, valor):
+    assert correr(blog_con_copia, "--seguimiento", valor) == 1
+    assert "--seguimiento debe ser solo la dirección" in capsys.readouterr().err
+    assert not (blog_con_copia / "index.html").exists()
+
+
+def test_seguimiento_hacia_localhost_avisa_que_no_se_suba(blog_con_copia, capsys):
+    assert correr(blog_con_copia, "--seguimiento", "http://localhost:8000") == 0
+    assert "NO lo subas" in capsys.readouterr().err

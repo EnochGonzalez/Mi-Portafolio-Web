@@ -11,6 +11,7 @@ import shutil
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
@@ -33,9 +34,11 @@ class Ajustes:
     codigo_pais: str = "+52"                                       # para los enlaces tel: si el teléfono no trae +
     anio: int | None = None
     dominios_anteriores: tuple = ("https://santosgonzalez.dev",)   # dominio de ejemplo con el que se sembraron los datos
+    seguimiento_url: str = ""                                      # dirección PÚBLICA de la API del CMS; vacía = el blog no cuenta visitas
 
     def __post_init__(self):
         self.sitio_url = self.sitio_url.rstrip("/")
+        self.seguimiento_url = self.seguimiento_url.strip().rstrip("/")
         if self.anio is None:
             self.anio = date.today().year
 
@@ -46,6 +49,11 @@ class Ajustes:
     @property
     def sufijo(self) -> str:
         return "." + self.nombre_sitio.split(".", 1)[1] if "." in self.nombre_sitio else ""
+
+    @property
+    def dominio(self) -> str:
+        """Dominio del blog sin https:// (así se registra el sitio en la sección «Sitios» del CMS)."""
+        return urlsplit(self.sitio_url).hostname or ""
 
     @property
     def dominios_propios(self) -> list[str]:
