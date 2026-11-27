@@ -23,6 +23,10 @@ class ErrorApi(Exception):
     """No se pudo leer el contenido de la API."""
 
 
+class NoEncontrado(ErrorApi):
+    """La API respondió 404: esa ruta no existe (por ejemplo, una API anterior a la sección Apariencia)."""
+
+
 def pedir(cliente: httpx.Client, ruta: str, params: dict | None = None, dormir=time.sleep):
     """GET con reintentos. Devuelve el campo `data` de la respuesta {status, message, data}."""
     ultimo = "sin respuesta"
@@ -39,6 +43,8 @@ def pedir(cliente: httpx.Client, ruta: str, params: dict | None = None, dormir=t
         if respuesta.status_code in CODIGOS_REINTENTABLES:
             ultimo = f"HTTP {respuesta.status_code}"
             continue
+        if respuesta.status_code == 404:
+            raise NoEncontrado(f"{ruta} respondió HTTP 404: {respuesta.text[:200]}")
         raise ErrorApi(f"{ruta} respondió HTTP {respuesta.status_code}: {respuesta.text[:200]}")
     raise ErrorApi(f"No se pudo leer {ruta} tras {REINTENTOS} intentos ({ultimo})")
 
@@ -57,7 +63,7 @@ def pedir_todas(cliente: httpx.Client, ruta: str, dormir=time.sleep) -> list[dic
 
 
 def descargar_contenido(url_api: str, cliente: httpx.Client | None = None, dormir=time.sleep) -> dict:
-    """Trae de la API el perfil, los proyectos publicados (con su detalle), los certificados y el catálogo."""
+    """Trae de la API el perfil, los proyectos publicados (con su detalle), los certificados, el catálogo y la apariencia."""
     propio = cliente is None
     if cliente is None:
         cliente = httpx.Client(base_url=url_api, timeout=httpx.Timeout(60.0, connect=15.0))
@@ -68,6 +74,10 @@ def descargar_contenido(url_api: str, cliente: httpx.Client | None = None, dormi
         proyectos = [{**t, **pedir(cliente, f"/api/v1/public/projects/{t['slug']}", None, dormir)} for t in tarjetas]
         certificados = pedir_todas(cliente, "/api/v1/public/certificates", dormir)
         tech_stack = pedir_todas(cliente, "/api/v1/public/tech-stack", dormir)
+        try:
+            tema = pedir(cliente, "/api/v1/public/theme", None, dormir)
+        except NoEncontrado:
+            tema = None                          # API anterior a la sección Apariencia: el blog conserva su diseño original
     finally:
         if propio:
             cliente.close()
@@ -78,6 +88,7 @@ def descargar_contenido(url_api: str, cliente: httpx.Client | None = None, dormi
         "proyectos": proyectos,
         "certificados": certificados,
         "tech_stack": tech_stack,
+        "tema": tema,
     }
 
 

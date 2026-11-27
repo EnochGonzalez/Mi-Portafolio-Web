@@ -159,3 +159,56 @@ def test_una_direccion_de_seguimiento_invalida_se_rechaza_sin_generar_nada(blog_
 def test_seguimiento_hacia_localhost_avisa_que_no_se_suba(blog_con_copia, capsys):
     assert correr(blog_con_copia, "--seguimiento", "http://localhost:8000") == 0
     assert "NO lo subas" in capsys.readouterr().err
+
+
+# ================================================================== apariencia
+TEMA_AZUL = {"preset": "azul-noche", "accent": None, "updated_at": "2026-11-25T10:00:00Z", "resolved": {
+    "is_default": False, "root_font_size": "110%", "vars": {
+        "--bg": "#060b18", "--bg-elevated": "#0d1426", "--ink": "#ffffff", "--ink-soft": "#94a3b8", "--line": "#1b2744",
+        "--line-strong": "#2a3a63", "--accent": "#3b82f6", "--accent-warm": "#2563eb",
+        "--font-body": "Georgia, 'Times New Roman', Times, serif", "--font-mono": "'Courier New', Courier, monospace", "--radius": "10px"}}}
+
+
+def test_con_apariencia_el_blog_escribe_y_enlaza_el_tema(blog, contenido, capsys):
+    contenido["tema"] = TEMA_AZUL
+    assert correr(blog, "--api", "http://api.prueba", cliente=cliente_falso(contenido)) == 0
+    assert "--accent: #3b82f6;" in (blog / "CSS" / "tema.css").read_text(encoding="utf-8")
+    assert 'href="CSS/tema.css"' in (blog / "index.html").read_text(encoding="utf-8")
+    assert 'href="../CSS/tema.css"' in (blog / "proyectos" / "lawpocket.html").read_text(encoding="utf-8")
+    salida = capsys.readouterr().out
+    assert "Apariencia personalizada" in salida and "Listo: 5 páginas" in salida                   # el CSS no cuenta como página
+    assert cms_api.leer_instantanea(blog / "datos" / "contenido.json")["tema"]["preset"] == "azul-noche"
+
+
+def test_la_apariencia_tambien_se_aplica_construyendo_desde_la_copia_local(blog, contenido):
+    contenido["tema"] = TEMA_AZUL
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    assert correr(blog) == 0
+    assert (blog / "CSS" / "tema.css").is_file()
+
+
+def test_al_volver_al_diseno_original_se_borra_el_tema_viejo(blog, contenido):
+    contenido["tema"] = TEMA_AZUL
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    assert correr(blog) == 0 and (blog / "CSS" / "tema.css").is_file()
+    contenido["tema"] = {**TEMA_AZUL, "resolved": {**TEMA_AZUL["resolved"], "is_default": True}}
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    assert correr(blog) == 0
+    assert not (blog / "CSS" / "tema.css").exists() and "tema.css" not in (blog / "index.html").read_text(encoding="utf-8")
+
+
+def test_en_otra_carpeta_de_salida_tampoco_se_cuela_un_tema_viejo(blog, contenido, tmp_path):
+    (blog / "CSS" / "tema.css").write_text("/* viejo */", encoding="utf-8")                       # quedó de una generación anterior
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    destino = tmp_path / "salida"
+    assert correr(blog, "--salida", str(destino)) == 0
+    assert not (destino / "CSS" / "tema.css").exists()
+
+
+def test_una_apariencia_con_valores_peligrosos_avisa_y_deja_el_blog_original(blog, contenido, capsys):
+    malo = {**TEMA_AZUL, "resolved": {**TEMA_AZUL["resolved"], "vars": {**TEMA_AZUL["resolved"]["vars"], "--accent": "red; } body { display: none"}}}
+    contenido["tema"] = malo
+    cms_api.guardar_instantanea(contenido, blog / "datos" / "contenido.json")
+    assert correr(blog) == 0
+    assert not (blog / "CSS" / "tema.css").exists()
+    assert "conserva su diseño original" in capsys.readouterr().err

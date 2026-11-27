@@ -38,6 +38,8 @@ def api_falsa(contenido: dict, fallos_iniciales: int = 0, caida_total: bool = Fa
             return paginar(contenido["certificados"], params)
         if ruta == "/api/v1/public/tech-stack":
             return paginar(contenido["tech_stack"], params)
+        if ruta == "/api/v1/public/theme" and contenido.get("tema"):      # una API anterior a Apariencia no tiene esta ruta (404)
+            return envolver(contenido["tema"])
         return httpx.Response(404, json={"status": "error", "code": "NOT_FOUND", "message": "no", "details": []})
 
     transporte = httpx.MockTransport(manejar)

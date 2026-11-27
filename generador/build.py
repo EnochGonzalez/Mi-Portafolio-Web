@@ -90,7 +90,9 @@ def main(argv: list[str] | None = None, raiz: Path = RAIZ, cliente=None) -> int:
     proyectos = len(contenido["proyectos"])
     if seguimiento:
         print(f"Seguimiento de visitas: activado ({seguimiento}/t.js, sitio «{ajustes.dominio}»)")
-    print(f"Listo: {len(paginas)} páginas ({proyectos} proyectos) en {salida}")
+    if sitio.ARCHIVO_TEMA in paginas:
+        print(f"Apariencia personalizada: {sitio.ARCHIVO_TEMA}")
+    print(f"Listo: {sum(1 for ruta in paginas if ruta.endswith('.html'))} páginas ({proyectos} proyectos) en {salida}")
     return 0
 
 

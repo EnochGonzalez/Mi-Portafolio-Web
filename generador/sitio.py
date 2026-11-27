@@ -215,6 +215,54 @@ def _ld_acerca(perfil: dict, habilidades: list[dict], ajustes: Ajustes) -> dict:
 
 
 # ------------------------------------------------------------------ plantillas
+# ------------------------------------------------------------------ apariencia (CSS/tema.css)
+ARCHIVO_TEMA = "CSS/tema.css"
+_COLORES_TEMA = ("--bg", "--bg-elevated", "--ink", "--ink-soft", "--line", "--line-strong", "--accent", "--accent-warm")
+_COLOR = re.compile(r"^#[0-9a-f]{6}$")
+_PILA_DE_FUENTES = re.compile(r"^[A-Za-z0-9 ,'\-]{1,200}$")
+_MEDIDA = re.compile(r"^\d{1,3}(\.\d{1,2})?(px|rem|%)$")
+
+
+def _rgb(color: str) -> str:
+    return ", ".join(str(int(color[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def css_del_tema(tema: dict | None) -> tuple[str | None, list[str]]:
+    """El CSS de la apariencia elegida en el CMS, o None si el blog debe conservar su diseño original.
+
+    Los valores vienen de la API, pero aquí se revisan otra vez antes de escribirlos en un archivo CSS: solo se aceptan colores
+    #rrggbb, pilas de tipografías (letras, números, comas, comillas simples y guiones) y medidas. Si algo no cumple, no se aplica
+    nada (el blog queda como estaba) y se avisa. Se ignoran las variables que no conoce."""
+    if not tema:
+        return None, []
+    resuelto = tema.get("resolved") or {}
+    if resuelto.get("is_default") is True:
+        return None, []
+    variables, tamano = resuelto.get("vars") or {}, str(resuelto.get("root_font_size", "100%"))
+    try:
+        for nombre in _COLORES_TEMA:
+            if not _COLOR.match(str(variables[nombre])):
+                raise ValueError(nombre)
+        for nombre in ("--font-body", "--font-mono"):
+            if not _PILA_DE_FUENTES.match(str(variables[nombre])):
+                raise ValueError(nombre)
+        if not _MEDIDA.match(str(variables["--radius"])):
+            raise ValueError("--radius")
+        if not _MEDIDA.match(tamano):
+            raise ValueError("root_font_size")
+    except (KeyError, ValueError) as error:
+        return None, [f"La apariencia del CMS tiene un valor no válido o falta ({error.args[0]}): el blog conserva su diseño original."]
+    nombres = (*_COLORES_TEMA, "--font-body", "--font-mono", "--radius")
+    lineas = ["/* Apariencia generada por generador/build.py a partir de la sección «Apariencia» del CMS. No la edites a mano: cámbiala en el CMS. */",
+              ":root {", *(f"  {n}: {variables[n]};" for n in nombres), "}"]
+    if tamano != "100%":
+        lineas.append(f"html {{ font-size: {tamano}; }}")
+    # Dos colores que los CSS del blog escriben a mano (sin variables): aquí siguen al tema.
+    lineas += [f".cert-modal::backdrop {{ background: rgba({_rgb(variables['--bg'])}, 0.9); }}",
+               f".skill-card:hover {{ box-shadow: 0 10px 24px rgba({_rgb(variables['--accent'])}, 0.18); }}"]
+    return "\n".join(lineas) + "\n", []
+
+
 def crear_entorno(carpeta_plantillas: Path) -> Environment:
     entorno = Environment(
         loader=FileSystemLoader(str(carpeta_plantillas)),
@@ -228,11 +276,12 @@ def crear_entorno(carpeta_plantillas: Path) -> Environment:
 
 def renderizar(contenido: dict, ajustes: Ajustes, carpeta_plantillas: Path, cache: Path | None = None,
                raiz: Path | None = None) -> tuple[dict[str, str], list[str]]:
-    """Devuelve ({ruta de salida: html}, avisos). No escribe nada en disco."""
+    """Devuelve ({ruta de salida: contenido}, avisos): las páginas HTML y, si se personalizó la apariencia, CSS/tema.css. No escribe nada en disco."""
     entorno = crear_entorno(carpeta_plantillas)
     localizar = Localizador(ajustes, contenido.get("fuente"), cache, raiz)
     proyectos = _proyectos(contenido["proyectos"], ajustes)
-    sitio = {"ajustes": ajustes, "anio": ajustes.anio}
+    css_tema, avisos_tema = css_del_tema(contenido.get("tema"))
+    sitio = {"ajustes": ajustes, "anio": ajustes.anio, "tema_css": css_tema is not None}
     paginas: dict[str, str] = {}
 
     # ---- Inicio
@@ -268,7 +317,9 @@ def renderizar(contenido: dict, ajustes: Ajustes, carpeta_plantillas: Path, cach
             anterior=proyectos[i - 1] if i > 0 else None, siguiente=proyectos[i + 1] if i < len(proyectos) - 1 else None,
             url_copiar=copiar_url, texto_copiar="Copiar enlace del proyecto" if p["demo_url"] else "Copiar enlace del artículo",
         )
-    return paginas, localizar.avisos
+    if css_tema is not None:
+        paginas[ARCHIVO_TEMA] = css_tema
+    return paginas, localizar.avisos + avisos_tema
 
 
 # ------------------------------------------------------------------ escritura en disco
@@ -293,6 +344,8 @@ def escribir(paginas: dict[str, str], salida: Path, raiz: Path, cache: Path | No
     if cache is not None and cache.is_dir() and any(cache.rglob("*")):
         shutil.copytree(cache, salida / "archivos", dirs_exist_ok=True)
 
+    if ARCHIVO_TEMA not in paginas:                                # volvió al diseño original: no se queda un tema viejo
+        (salida / ARCHIVO_TEMA).unlink(missing_ok=True)
     for ruta, html in paginas.items():
         destino = salida / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)

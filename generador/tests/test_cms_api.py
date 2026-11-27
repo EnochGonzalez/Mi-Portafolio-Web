@@ -112,3 +112,29 @@ def test_rutas_con_puntos_dobles_no_escapan_de_la_carpeta(contenido, tmp_path):
     pedidos = []
     avisos = cms_api.descargar_archivos(contenido, tmp_path / "datos", _cliente_de_archivos({}, pedidos))
     assert any("sospechosa" in a for a in avisos) and pedidos == [] and not (tmp_path / "secreto.png").exists()
+
+
+# ------------------------------------------------------------------ apariencia
+TEMA = {"preset": "azul-noche", "accent": None, "updated_at": "2026-11-25T10:00:00Z",
+        "resolved": {"vars": {"--accent": "#3b82f6"}, "root_font_size": "100%", "is_default": False}}
+
+
+def test_descargar_contenido_trae_la_apariencia_si_la_api_la_tiene(contenido):
+    contenido["tema"] = TEMA
+    descargado = cms_api.descargar_contenido("http://api.prueba/", cliente_falso(contenido))
+    assert descargado["tema"] == TEMA
+
+
+def test_con_una_api_anterior_sin_apariencia_el_contenido_se_descarga_igual(contenido):
+    contenido.pop("tema", None)                         # la API falsa responde 404 en /public/theme, como una API anterior
+    cliente = cliente_falso(contenido)
+    descargado = cms_api.descargar_contenido("http://api.prueba/", cliente)
+    assert descargado["tema"] is None and len(descargado["proyectos"]) == 3
+    assert cliente._transport.estado["peticiones"].count("/api/v1/public/theme") == 1          # un 404 no se reintenta
+
+
+def test_un_error_real_al_leer_la_apariencia_si_se_propaga(contenido):
+    contenido["tema"] = TEMA
+    cliente = cliente_falso(contenido, caida_total=True)
+    with pytest.raises(cms_api.ErrorApi):
+        cms_api.descargar_contenido("http://api.prueba/", cliente)
