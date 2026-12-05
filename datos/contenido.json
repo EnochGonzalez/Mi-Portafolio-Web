@@ -1,8 +1,8 @@
 {
-  "generado_en": "2026-10-25T03:11:44Z",
+  "generado_en": "2026-12-05T21:05:02Z",
   "fuente": "http://localhost:8000",
   "perfil": {
-    "profile_id": "01a1710a-e1fe-7669-9f80-15761259a504",
+    "profile_id": "01a17069-800a-793a-9ee7-1aa60f842908",
     "full_name": "Santos Enoch González Pérez",
     "job_title": "Estudiante de Ingeniería en Desarrollo de Software",
     "tagline": "Estudiante de Ingeniería en Desarrollo de Software, enfocado en aplicaciones web y móviles.",
@@ -11,11 +11,43 @@
     "email": "253390@it2id.upchiapas.edu.mx",
     "phone": "960-117-7755",
     "github_url": "https://github.com/EnochGonzalez",
-    "updated_at": "2026-10-25T03:11:41Z"
+    "updated_at": "2026-10-25T00:15:24Z"
   },
   "proyectos": [
     {
-      "project_id": "01a1710a-e200-72ca-bbbb-74db29258b58",
+      "project_id": "01a24804-0c62-7cb6-92f9-1199ff9be4c0",
+      "title": "Mission Control · Simulador de misiones espaciales",
+      "slug": "mission-control",
+      "short_description": "Juego interactivo donde asumes el rol de ingeniero de misiones: recibes un contrato, diseñas el satélite y el cohete, lo lanzas y gestionas 12 meses de operaciones. Al final, un reporte te explica cómo cada decisión afectó el resultado.",
+      "project_date": "2026-11-14",
+      "tags": [
+        "HTML CSS JavaScript Juego"
+      ],
+      "tech_stack": [
+        {
+          "stack_id": "01a17069-800d-7df4-92a3-80b5900f38c8",
+          "name": "JavaScript",
+          "category": "LENGUAJE"
+        },
+        {
+          "stack_id": "01a17069-800d-79cf-bc04-f0891df18d22",
+          "name": "CSS",
+          "category": "LENGUAJE"
+        },
+        {
+          "stack_id": "01a17069-800d-7aba-a7fe-4854575f95c7",
+          "name": "HTML",
+          "category": "LENGUAJE"
+        }
+      ],
+      "repo_url": "https://github.com/EnochGonzalez/Hackaton-2026",
+      "demo_url": "https://missioncontrol-hackathon.vercel.app",
+      "is_featured": true,
+      "published_at": "2026-12-05T21:03:46Z",
+      "description": "Diseñar una misión espacial exige equilibrar masa, energía, datos, presupuesto, comunicaciones y restricciones orbitales. Para quien rara vez ve una misión completa, esos compromisos se sienten abstractos. Mission Control los vuelve tangibles: cada pieza que eliges cambia los recursos, el riesgo y la ciencia que puedes lograr.\n\nEl jugador recibe un contrato y el cohete pieza por pieza: primera etapa, impulsores, etapa superior y cofia. Cada pieza limita cuáles caben después. Antes del lanzamiento, una revisión valida el diseño y permite hacer pruebas en tierra. Después se operan 12 meses con eventos y consecuencias, y se obtiene una puntuación con tabla de posiciones local.\n\nEquipo: Santos Enoch González Pérez, Carlos Adrián Alarcón Valencia, Iván Daniel Galdámez Corzo y Cristopher Gómez Pérez"
+    },
+    {
+      "project_id": "01a17069-800c-7d01-b096-84e1dac7a741",
       "title": "LawPocket: gestión legal en la nube",
       "slug": "lawpocket",
       "short_description": "Sistema de gestión legal para digitalizar el control de casos de un despacho, con paneles diferenciados por rol.",
@@ -26,32 +58,32 @@
       ],
       "tech_stack": [
         {
-          "stack_id": "01a1710a-e201-7b57-b463-379b855225e7",
+          "stack_id": "01a17069-800d-7277-ad50-27e379f78c4f",
           "name": "Java",
           "category": "LENGUAJE"
         },
         {
-          "stack_id": "01a1710a-e201-7fcf-bce4-77df1df8ea84",
+          "stack_id": "01a17069-800d-7fa8-97c5-2f4a51a6fb50",
           "name": "SQL",
           "category": "LENGUAJE"
         },
         {
-          "stack_id": "01a1710a-e201-7bd7-a854-ef0abcb4261f",
+          "stack_id": "01a17069-800d-7081-ad5a-faead8cb0576",
           "name": "Figma Site",
           "category": "HERRAMIENTA"
         },
         {
-          "stack_id": "01a1710a-e201-7740-bc71-e0036fcbe2a7",
+          "stack_id": "01a17069-800d-7e26-9647-31e21e8e16cd",
           "name": "AWS (EC2)",
           "category": "NUBE"
         },
         {
-          "stack_id": "01a1710a-e201-7bae-9ee5-baebe3e2a1a1",
+          "stack_id": "01a17069-800d-723c-993b-1dfe381088f5",
           "name": "MariaDB",
           "category": "BASE_DE_DATOS"
         },
         {
-          "stack_id": "01a1710a-e201-720f-a5c1-a1d5b65216f2",
+          "stack_id": "01a17069-800d-78f1-ba85-53b375cde9e0",
           "name": "Postman",
           "category": "HERRAMIENTA"
         }
@@ -63,7 +95,7 @@
       "description": "Aplicación web para que un despacho legal digitalice el control de sus casos, con un panel de administrador y otro de abogado/asistente para gestionar clientes y expedientes."
     },
     {
-      "project_id": "01a1710a-e200-7ab9-bdf5-f2cf0c5bfee0",
+      "project_id": "01a17069-800c-78ce-95d3-03d76b58c466",
       "title": "Math & English Quest",
       "slug": "math-english-quest",
       "short_description": "App educativa para que niños de primaria practiquen matemáticas e inglés con un sistema de dado, vidas y rachas.",
@@ -74,32 +106,32 @@
       ],
       "tech_stack": [
         {
-          "stack_id": "01a1710a-e201-7bb6-a776-2ab2dc63f6b2",
+          "stack_id": "01a17069-800d-7df4-92a3-80b5900f38c8",
           "name": "JavaScript",
           "category": "LENGUAJE"
         },
         {
-          "stack_id": "01a1710a-e201-7b7f-89ed-40338fca09e0",
+          "stack_id": "01a17069-800d-714f-8a11-02f796821a2d",
           "name": "Kotlin",
           "category": "LENGUAJE"
         },
         {
-          "stack_id": "01a1710a-e201-7d74-b246-fd9d8af9a167",
+          "stack_id": "01a17069-800d-7943-b672-054707570c8b",
           "name": "Android Studio",
           "category": "HERRAMIENTA"
         },
         {
-          "stack_id": "01a1710a-e201-73e7-b12b-269ebea20176",
+          "stack_id": "01a17069-800d-781d-9f84-3b0b9a5f9ba3",
           "name": "Room",
           "category": "FRAMEWORK"
         },
         {
-          "stack_id": "01a1710a-e201-7200-b9a4-722647750bf8",
+          "stack_id": "01a17069-800d-7e0c-980f-36656d2c93c0",
           "name": "SharedPreferences",
           "category": "FRAMEWORK"
         },
         {
-          "stack_id": "01a1710a-e201-7344-a92b-dfbe9107d59a",
+          "stack_id": "01a17069-800d-7909-a5fd-fbacf2e310d3",
           "name": "TextToSpeech",
           "category": "FRAMEWORK"
         }
@@ -111,7 +143,7 @@
       "description": "App educativa dirigida a niños de 6 a 15 años para practicar matemáticas e inglés mediante un sistema de dado, vidas y rachas, con distintos modos de juego."
     },
     {
-      "project_id": "01a1710a-e200-724f-b266-c9a226d452be",
+      "project_id": "01a17069-800c-7af0-bf80-89ffcd3a1a07",
       "title": "Series de Taylor",
       "slug": "series-de-taylor",
       "short_description": "Visualización de cómo un polinomio de Taylor se aproxima a una función real, hecha para la clase de Cálculo.",
@@ -122,12 +154,12 @@
       ],
       "tech_stack": [
         {
-          "stack_id": "01a1710a-e201-7bb6-a776-2ab2dc63f6b2",
+          "stack_id": "01a17069-800d-7df4-92a3-80b5900f38c8",
           "name": "JavaScript",
           "category": "LENGUAJE"
         },
         {
-          "stack_id": "01a1710a-e201-7396-b158-f7061865071a",
+          "stack_id": "01a17069-800d-7b55-be58-8bb5e0eaf25f",
           "name": "HTML5",
           "category": "FRAMEWORK"
         }
@@ -141,7 +173,7 @@
   ],
   "certificados": [
     {
-      "certificate_id": "01a1710a-e1fd-7388-9f7f-782ae524de1d",
+      "certificate_id": "01a17069-8007-7dcc-b8ec-b6c31bd3254f",
       "title": "Operating Systems Support",
       "issuer": "Cisco Networking Academy",
       "issued_at": "2026-03-16",
@@ -149,7 +181,7 @@
       "image_url": "https://santosgonzalez.dev/Imagenes/Certificados/OperatingSystemsSupport.jpg"
     },
     {
-      "certificate_id": "01a1710a-e1fd-726f-a026-377f57174a43",
+      "certificate_id": "01a17069-8007-70b4-bae9-b47835e6ffb9",
       "title": "Introduction to Internet of Things",
       "issuer": "Cisco Networking Academy",
       "issued_at": "2025-12-01",
@@ -157,7 +189,7 @@
       "image_url": "https://santosgonzalez.dev/Imagenes/Certificados/InternetOfThings.jpg"
     },
     {
-      "certificate_id": "01a1710a-e1fd-7aca-a0a4-7821f5725d4d",
+      "certificate_id": "01a17069-8007-7eee-bb40-b5d462ce9a0c",
       "title": "AWS Academy Graduate — Cloud Foundations",
       "issuer": "Amazon Web Services (AWS)",
       "issued_at": "2025-10-26",
@@ -165,7 +197,7 @@
       "image_url": "https://santosgonzalez.dev/Imagenes/Certificados/AWSCloudFoundations.jpg"
     },
     {
-      "certificate_id": "01a1710a-e1fd-7372-90ea-6ea3bba5aa12",
+      "certificate_id": "01a17069-8007-7931-af22-ee92a8c465f7",
       "title": "Networking Basics",
       "issuer": "Cisco Networking Academy",
       "issued_at": "2025-10-26",
@@ -173,7 +205,7 @@
       "image_url": "https://santosgonzalez.dev/Imagenes/Certificados/NetworkingBasics.jpg"
     },
     {
-      "certificate_id": "01a1710a-e1fd-78fc-9974-e8ca74b0f42c",
+      "certificate_id": "01a17069-8007-7d50-b663-83731442d4b9",
       "title": "Curso Profesional de Desarrollo en C++",
       "issuer": "Azul School",
       "issued_at": "2025-10-25",
@@ -183,7 +215,7 @@
   ],
   "tech_stack": [
     {
-      "stack_id": "01a1710a-e201-7b57-b463-379b855225e7",
+      "stack_id": "01a17069-800d-7277-ad50-27e379f78c4f",
       "name": "Java",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/Java.png",
@@ -191,7 +223,7 @@
       "display_order": 1
     },
     {
-      "stack_id": "01a1710a-e201-746e-bed6-0db236a8aafa",
+      "stack_id": "01a17069-800d-7369-8b25-4780a2712c52",
       "name": "C++",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/C++.jpg",
@@ -199,7 +231,7 @@
       "display_order": 2
     },
     {
-      "stack_id": "01a1710a-e201-7bb6-a776-2ab2dc63f6b2",
+      "stack_id": "01a17069-800d-7df4-92a3-80b5900f38c8",
       "name": "JavaScript",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/JavaScript.jpg",
@@ -207,7 +239,7 @@
       "display_order": 3
     },
     {
-      "stack_id": "01a1710a-e201-7390-913d-194a157beb06",
+      "stack_id": "01a17069-800d-79cf-bc04-f0891df18d22",
       "name": "CSS",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/Css.jpg",
@@ -215,7 +247,7 @@
       "display_order": 4
     },
     {
-      "stack_id": "01a1710a-e201-7010-875d-c3fe98076d48",
+      "stack_id": "01a17069-800d-7aba-a7fe-4854575f95c7",
       "name": "HTML",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/Html.jpg",
@@ -223,7 +255,7 @@
       "display_order": 5
     },
     {
-      "stack_id": "01a1710a-e201-7b7f-89ed-40338fca09e0",
+      "stack_id": "01a17069-800d-714f-8a11-02f796821a2d",
       "name": "Kotlin",
       "category": "LENGUAJE",
       "logo_url": "https://santosgonzalez.dev/Imagenes/Kotlin.png",
@@ -231,7 +263,7 @@
       "display_order": 6
     },
     {
-      "stack_id": "01a1710a-e201-7fcf-bce4-77df1df8ea84",
+      "stack_id": "01a17069-800d-7fa8-97c5-2f4a51a6fb50",
       "name": "SQL",
       "category": "LENGUAJE",
       "logo_url": null,
@@ -239,7 +271,7 @@
       "display_order": 7
     },
     {
-      "stack_id": "01a1710a-e201-7bd7-a854-ef0abcb4261f",
+      "stack_id": "01a17069-800d-7081-ad5a-faead8cb0576",
       "name": "Figma Site",
       "category": "HERRAMIENTA",
       "logo_url": null,
@@ -247,7 +279,7 @@
       "display_order": 8
     },
     {
-      "stack_id": "01a1710a-e201-7740-bc71-e0036fcbe2a7",
+      "stack_id": "01a17069-800d-7e26-9647-31e21e8e16cd",
       "name": "AWS (EC2)",
       "category": "NUBE",
       "logo_url": null,
@@ -255,7 +287,7 @@
       "display_order": 9
     },
     {
-      "stack_id": "01a1710a-e201-7bae-9ee5-baebe3e2a1a1",
+      "stack_id": "01a17069-800d-723c-993b-1dfe381088f5",
       "name": "MariaDB",
       "category": "BASE_DE_DATOS",
       "logo_url": null,
@@ -263,7 +295,7 @@
       "display_order": 10
     },
     {
-      "stack_id": "01a1710a-e201-720f-a5c1-a1d5b65216f2",
+      "stack_id": "01a17069-800d-78f1-ba85-53b375cde9e0",
       "name": "Postman",
       "category": "HERRAMIENTA",
       "logo_url": null,
@@ -271,7 +303,7 @@
       "display_order": 11
     },
     {
-      "stack_id": "01a1710a-e201-7d74-b246-fd9d8af9a167",
+      "stack_id": "01a17069-800d-7943-b672-054707570c8b",
       "name": "Android Studio",
       "category": "HERRAMIENTA",
       "logo_url": null,
@@ -279,7 +311,7 @@
       "display_order": 12
     },
     {
-      "stack_id": "01a1710a-e201-73e7-b12b-269ebea20176",
+      "stack_id": "01a17069-800d-781d-9f84-3b0b9a5f9ba3",
       "name": "Room",
       "category": "FRAMEWORK",
       "logo_url": null,
@@ -287,7 +319,7 @@
       "display_order": 13
     },
     {
-      "stack_id": "01a1710a-e201-7200-b9a4-722647750bf8",
+      "stack_id": "01a17069-800d-7e0c-980f-36656d2c93c0",
       "name": "SharedPreferences",
       "category": "FRAMEWORK",
       "logo_url": null,
@@ -295,7 +327,7 @@
       "display_order": 14
     },
     {
-      "stack_id": "01a1710a-e201-7344-a92b-dfbe9107d59a",
+      "stack_id": "01a17069-800d-7909-a5fd-fbacf2e310d3",
       "name": "TextToSpeech",
       "category": "FRAMEWORK",
       "logo_url": null,
@@ -303,12 +335,38 @@
       "display_order": 15
     },
     {
-      "stack_id": "01a1710a-e201-7396-b158-f7061865071a",
+      "stack_id": "01a17069-800d-7b55-be58-8bb5e0eaf25f",
       "name": "HTML5",
       "category": "FRAMEWORK",
       "logo_url": null,
       "show_in_profile": false,
       "display_order": 16
     }
-  ]
+  ],
+  "tema": {
+    "preset": "segope",
+    "accent": null,
+    "font_body": "sistema",
+    "font_mono": "clasica",
+    "radius": "normales",
+    "text_size": "normal",
+    "resolved": {
+      "vars": {
+        "--bg": "#0c0404",
+        "--bg-elevated": "#160808",
+        "--ink": "#ffffff",
+        "--ink-soft": "#a39898",
+        "--line": "#301010",
+        "--line-strong": "#4a1c1c",
+        "--accent": "#ef4444",
+        "--accent-warm": "#dc2626",
+        "--font-body": "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif",
+        "--font-mono": "'Courier New', Courier, monospace",
+        "--radius": "3px"
+      },
+      "root_font_size": "100%",
+      "is_default": true
+    },
+    "updated_at": null
+  }
 }
